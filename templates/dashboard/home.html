@@ -1,0 +1,21 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Tableau de bord - RestaurantPro{% endblock %}
+{% block content %}
+<div style="max-width:1100px;margin:0 auto;padding:2rem 1rem;">
+    <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;">
+        <div>
+            <h1 style="color:var(--brown);font-size:1.6rem;">Bonjour, {{ user_display }}</h1>
+            <p style="color:var(--brown-soft);">Tableau de bord - Phase 3 apportera les statistiques et les modules.</p>
+        </div>
+        <form method="post" action="{% url 'dashboard:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline">Se déconnecter</button>
+        </form>
+    </header>
+    <section class="card">
+        <h2 style="color:var(--brown);margin-bottom:.6rem;">Accès vérifié</h2>
+        <p>Votre rôle <strong>{{ user.get_role_display }}</strong> vous permet de voir ce module.
+        Les modules suivants seront filtrés par rôle dès la Phase 3.</p>
+    </section>
+</div>
+{% endblock %}

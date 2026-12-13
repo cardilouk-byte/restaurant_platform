@@ -1,0 +1,29 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Connexion - RestaurantPro{% endblock %}
+{% block content %}
+<main style="display:grid;place-items:center;min-height:100vh;padding:1rem;">
+    <div class="card" style="max-width:420px;width:100%;">
+        <div style="text-align:center;margin-bottom:1.2rem;">
+            <div style="font-size:2.2rem;">🍽️</div>
+            <h1 style="color:var(--brown);font-size:1.4rem;margin-top:.4rem;">RestaurantPro</h1>
+            <p style="color:var(--brown-soft);font-size:.95rem;">Connectez-vous à votre espace de gestion</p>
+        </div>
+        {% if form.errors %}
+        <div class="errorlist">Nom d'utilisateur ou mot de passe incorrect.</div>
+        {% endif %}
+        <form method="post" action="{% url 'dashboard:login' %}">
+            {% csrf_token %}
+            <p style="margin-bottom:.8rem;">
+                <label for="id_username">Nom d'utilisateur</label>
+                <input type="text" name="username" id="id_username" class="form-control" autofocus required>
+            </p>
+            <p style="margin-bottom:1.2rem;">
+                <label for="id_password">Mot de passe</label>
+                <input type="password" name="password" id="id_password" class="form-control" required>
+            </p>
+            <input type="hidden" name="next" value="{{ next }}">
+            <button type="submit" class="btn" style="width:100%;">Se connecter</button>
+        </form>
+    </div>
+</main>
+{% endblock %}

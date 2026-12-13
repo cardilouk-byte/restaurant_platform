@@ -1,0 +1,11 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Erreur serveur{% endblock %}
+{% block content %}
+<div style="display:grid;place-items:center;min-height:100vh;text-align:center;padding:1rem;">
+    <div class="card" style="max-width:420px;">
+        <h1 style="color:var(--brown);font-size:3rem;">500</h1>
+        <p style="margin:.8rem 0 1.2rem;">Une erreur interne est survenue. Nos équipes en sont informées.</p>
+        <a class="btn" href="/dashboard/">Retour au tableau de bord</a>
+    </div>
+</div>
+{% endblock %}

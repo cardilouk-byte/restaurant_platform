@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}RestaurantPro{% endblock %}</title>
+    <style>
+        :root {
+            --brown: #5c3a2e;
+            --brown-soft: #8a5a3b;
+            --cream: #f5efe6;
+            --cream-soft: #efe4d5;
+            --green: #2e7d32;
+            --green-hover: #256a2a;
+            --ink: #2b211b;
+            --radius: 14px;
+            --shadow: 0 10px 30px rgba(60, 35, 20, .12);
+        }
+        * { box-sizing: border-box; margin: 0; }
+        body {
+            font-family: "Segoe UI", system-ui, sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            min-height: 100vh;
+        }
+        a { color: var(--green); text-decoration: none; }
+        .card {
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 1.5rem;
+        }
+        .btn {
+            display: inline-block; border: 0; cursor: pointer;
+            background: var(--green); color: #fff;
+            padding: .65rem 1.3rem; border-radius: 999px;
+            font-weight: 600; transition: background .2s;
+        }
+        .btn:hover { background: var(--green-hover); }
+        .btn-outline {
+            background: transparent; color: var(--brown);
+            border: 2px solid var(--brown-soft);
+        }
+        .btn-outline:hover { background: var(--brown-soft); color: #fff; }
+        .form-control {
+            width: 100%; padding: .7rem 1rem;
+            border: 1px solid #d9c9b8; border-radius: 10px;
+            background: #fff; font-size: 1rem;
+        }
+        .form-control:focus { outline: 2px solid var(--green); border-color: transparent; }
+        .errorlist { color: #b3261e; margin: .4rem 0; font-size: .9rem; }
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; animation: none !important; }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    {% block content %}{% endblock %}
+</body>
+</html>
