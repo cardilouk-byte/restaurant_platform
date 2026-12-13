@@ -1,5 +1,6 @@
 from django.contrib.auth import views as auth_views
 from django.shortcuts import render
+from django.views.generic import TemplateView
 
 from apps.accounts.permissions import ModulePermissionMixin
 
@@ -14,7 +15,7 @@ class LogoutView(auth_views.LogoutView):
     pass
 
 
-class DashboardHomeView(ModulePermissionMixin, auth_views.LoginRequiredMixin, TemplateView := __import__("django.views.generic", fromlist=["TemplateView"]).TemplateView):
+class DashboardHomeView(ModulePermissionMixin, auth_views.LoginRequiredMixin, TemplateView):
     module = "dashboard"
     template_name = "dashboard/home.html"
 
