@@ -1,21 +1,31 @@
 {% extends "dashboard/base.html" %}
-{% block title %}Tableau de bord - RestaurantPro{% endblock %}
+{% block title %}Tableau de bord{% endblock %}
+{% block header %}Tableau de bord{% endblock %}
 {% block content %}
-<div style="max-width:1100px;margin:0 auto;padding:2rem 1rem;">
-    <header style="display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;">
-        <div>
-            <h1 style="color:var(--brown);font-size:1.6rem;">Bonjour, {{ user_display }}</h1>
-            <p style="color:var(--brown-soft);">Tableau de bord - Phase 3 apportera les statistiques et les modules.</p>
-        </div>
-        <form method="post" action="{% url 'dashboard:logout' %}">
-            {% csrf_token %}
-            <button type="submit" class="btn btn-outline">Se déconnecter</button>
-        </form>
-    </header>
-    <section class="card">
-        <h2 style="color:var(--brown);margin-bottom:.6rem;">Accès vérifié</h2>
-        <p>Votre rôle <strong>{{ user.get_role_display }}</strong> vous permet de voir ce module.
-        Les modules suivants seront filtrés par rôle dès la Phase 3.</p>
-    </section>
+<div class="stats">
+    <div class="card stat"><div class="value">{{ total_users }}</div><div class="label">Utilisateurs actifs</div></div>
+    <div class="card stat"><div class="value">{{ staff_count }}</div><div class="label">Membres d'équipe</div></div>
+    <div class="card stat"><div class="value">{{ roles_count }}</div><div class="label">Rôles représentés</div></div>
+</div>
+
+<div class="card" style="margin-top:1.2rem;">
+    <h2 style="color:var(--brown);font-size:1.05rem;margin-bottom:.8rem;">Répartition par rôle</h2>
+    <table class="data">
+        <tr><th>Rôle</th><th>Effectif</th></tr>
+        {% for row in role_stats %}
+        <tr><td>{{ row.label }}</td><td>{{ row.count }}</td></tr>
+        {% empty %}
+        <tr><td colspan="2">Aucun utilisateur encore enregistré.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+
+<div class="card" style="margin-top:1.2rem;">
+    <h2 style="color:var(--brown);font-size:1.05rem;">Avancement du projet</h2>
+    <p style="color:var(--muted);font-size:.92rem;margin-top:.4rem;">
+        Les statistiques affichées proviennent uniquement de la base de données réelle.
+        Les modules restaurant (menu, commandes, finances) apporteront leurs propres chiffres
+        dès leur phase respective : aucune donnée n'est simulée.
+    </p>
 </div>
 {% endblock %}

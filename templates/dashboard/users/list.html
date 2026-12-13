@@ -1,0 +1,35 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Utilisateurs{% endblock %}
+{% block header %}Utilisateurs{% endblock %}
+{% block content %}
+<div class="toolbar">
+    <a class="btn" href="{% url 'dashboard:user_create' %}">+ Nouvel utilisateur</a>
+</div>
+<div class="card">
+    <table class="data">
+        <tr><th>Nom</th><th>Email</th><th>Rôle</th><th>Statut</th><th>Actions</th></tr>
+        {% for u in users %}
+        <tr>
+            <td>{{ u.get_full_name|default:u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.get_role_display }}</td>
+            <td>{% if u.is_active %}<span class="badge badge-green">Actif</span>{% else %}<span class="badge badge-red">Inactif</span>{% endif %}</td>
+            <td>
+                <a class="btn btn-outline btn-sm" href="{% url 'dashboard:user_edit' u.pk %}">Modifier</a>
+                <form method="post" action="{% url 'dashboard:user_toggle' u.pk %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button class="btn btn-danger btn-sm" type="submit">{% if u.is_active %}Désactiver{% else %}Activer{% endif %}</button>
+                </form>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">Aucun utilisateur.</td></tr>
+        {% endfor %}
+    </table>
+    <div class="pagination">
+        {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">‹ Précédent</a>{% endif %}
+        <span class="current">Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Suivant ›</a>{% endif %}
+    </div>
+</div>
+{% endblock %}

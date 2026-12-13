@@ -5,58 +5,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}RestaurantPro{% endblock %}</title>
-    <style>
-        :root {
-            --brown: #5c3a2e;
-            --brown-soft: #8a5a3b;
-            --cream: #f5efe6;
-            --cream-soft: #efe4d5;
-            --green: #2e7d32;
-            --green-hover: #256a2a;
-            --ink: #2b211b;
-            --radius: 14px;
-            --shadow: 0 10px 30px rgba(60, 35, 20, .12);
-        }
-        * { box-sizing: border-box; margin: 0; }
-        body {
-            font-family: "Segoe UI", system-ui, sans-serif;
-            background: var(--cream);
-            color: var(--ink);
-            min-height: 100vh;
-        }
-        a { color: var(--green); text-decoration: none; }
-        .card {
-            background: #fff;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            padding: 1.5rem;
-        }
-        .btn {
-            display: inline-block; border: 0; cursor: pointer;
-            background: var(--green); color: #fff;
-            padding: .65rem 1.3rem; border-radius: 999px;
-            font-weight: 600; transition: background .2s;
-        }
-        .btn:hover { background: var(--green-hover); }
-        .btn-outline {
-            background: transparent; color: var(--brown);
-            border: 2px solid var(--brown-soft);
-        }
-        .btn-outline:hover { background: var(--brown-soft); color: #fff; }
-        .form-control {
-            width: 100%; padding: .7rem 1rem;
-            border: 1px solid #d9c9b8; border-radius: 10px;
-            background: #fff; font-size: 1rem;
-        }
-        .form-control:focus { outline: 2px solid var(--green); border-color: transparent; }
-        .errorlist { color: #b3261e; margin: .4rem 0; font-size: .9rem; }
-        @media (prefers-reduced-motion: reduce) {
-            * { transition: none !important; animation: none !important; }
-        }
-    </style>
-    {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
 </head>
-<body>
-    {% block content %}{% endblock %}
+<body data-theme="{{ request.COOKIES.theme|default:'light' }}">
+<div class="layout">
+    <nav class="sidebar">
+        <div class="brand">🍽️ RestaurantPro</div>
+
+        <div class="group">Général</div>
+        <a class="item {% if request.resolver_match.url_name == 'home' %}active{% endif %}" href="{% url 'dashboard:home' %}">🏠 Tableau de bord</a>
+
+        <div class="group">Site</div>
+        <span class="item disabled" title="Phase 4">🎨 Site vitrine <span class="soon">Phase 4</span></span>
+        <span class="item disabled" title="Phase 4">🖼️ Médias <span class="soon">Phase 4</span></span>
+        <span class="item disabled" title="Phase 4">⚙️ Configuration <span class="soon">Phase 4</span></span>
+
+        <div class="group">Restaurant</div>
+        <span class="item disabled" title="Phase 6">📄 Menu <span class="soon">Phase 6</span></span>
+        <span class="item disabled" title="Phase 6">🗂️ Catégories <span class="soon">Phase 6</span></span>
+        <span class="item disabled" title="Phase 7">🧾 Commandes <span class="soon">Phase 7</span></span>
+        <span class="item disabled" title="Phase 8">📅 Réservations <span class="soon">Phase 8</span></span>
+        <span class="item disabled" title="Phase 8">🪑 Tables <span class="soon">Phase 8</span></span>
+        <span class="item disabled" title="Phase 9">👨‍🍳 Cuisine <span class="soon">Phase 9</span></span>
+        <span class="item disabled" title="Phase 11">📦 Stock <span class="soon">Phase 11</span></span>
+        <span class="item disabled" title="Phase 12">💰 Finances <span class="soon">Phase 12</span></span>
+        <span class="item disabled" title="Phase 12">💳 Paiements <span class="soon">Phase 12</span></span>
+        <span class="item disabled" title="Phase 13">🔔 Notifications <span class="soon">Phase 13</span></span>
+        <span class="item disabled" title="Phase 13">📊 Rapports <span class="soon">Phase 13</span></span>
+
+        <div class="group">Administration</div>
+        <a class="item {% if 'user' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'dashboard:user_list' %}">👥 Utilisateurs</a>
+    </nav>
+
+    <div class="main">
+        <header class="topbar">
+            <h1>{% block header %}{% endblock %}</h1>
+            <div class="actions">
+                <form method="post" action="{% url 'dashboard:toggle_theme' %}">
+                    {% csrf_token %}
+                    <button class="btn btn-outline btn-sm" type="submit" title="Mode clair / sombre">
+                        {% if request.COOKIES.theme == 'dark' %}☀️ Clair{% else %}🌙 Sombre{% endif %}
+                    </button>
+                </form>
+                <div class="avatar">{{ user.username|first|upper }}</div>
+                <form method="post" action="{% url 'dashboard:logout' %}">
+                    {% csrf_token %}
+                    <button class="btn btn-outline btn-sm" type="submit">Quitter</button>
+                </form>
+            </div>
+        </header>
+        <div class="content">
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="msg {{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</div>
+{% block extra_js %}{% endblock %}
 </body>
 </html>

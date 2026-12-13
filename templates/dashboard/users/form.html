@@ -1,0 +1,15 @@
+{% extends "dashboard/base.html" %}
+{% block title %}Utilisateur{% endblock %}
+{% block header %}{% if editing %}Modifier un utilisateur{% else %}Nouvel utilisateur{% endif %}{% endblock %}
+{% block content %}
+<div class="card" style="max-width:640px;">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div style="margin-top:1rem;display:flex;gap:.6rem;">
+            <button class="btn" type="submit">Enregistrer</button>
+            <a class="btn btn-outline" href="{% url 'dashboard:user_list' %}">Annuler</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
